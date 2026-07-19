@@ -1,15 +1,15 @@
-require('dotenv').config();
 const { Pool } = require('pg');
+const env = require('./config/env');
 
 const pool = new Pool({
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  host: process.env.DB_HOST,
-  port: process.env.DB_PORT,
-  database: process.env.DB_NAME,
+  user: env.db.user,
+  password: env.db.password,
+  host: env.db.host,
+  port: env.db.port,
+  database: env.db.database,
   ssl: {
-    rejectUnauthorized: false
-  }
+    rejectUnauthorized: false,
+  },
 });
 
 module.exports = pool;
